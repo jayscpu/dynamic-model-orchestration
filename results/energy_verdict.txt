@@ -1,0 +1,19 @@
+======================================================================================
+ENERGY VERDICT — CHEAP_SET, SE38th, seed 45 (T=3000)
+======================================================================================
+always-medium YOLO baseline (full clip): 1941 J  (no feature extraction)
+
+Controller YOLO savings on SE38th cross test-split (Script 06, seed 45):
+  CHEAP_SET   : +20.3%  (quality delta +0.0476 miss)
+  BASELINE_40 : +18.0%  (quality delta +0.0372 miss)
+
+[A] Self-consistent — use THIS run's cheap-controller savings (20.3%):
+    ECHO YOLO = 1941 x (1-0.203) = 1547.1 J
+  CHEAP @ 2fps:                      ECHO_total = 1547.1 (YOLO) + 367.0 (feat) =  1914.1 J  vs 1941  -> WIN  ( +26.9 J, +1.4%)
+  CHEAP @ 1fps:                      ECHO_total = 1547.1 (YOLO) + 184.0 (feat) =  1731.1 J  vs 1941  -> WIN  (+209.9 J, +10.8%)
+
+[B] Conservative — use runbook's measured deployed controller (ECHO YOLO = 1711 J, 11.9%):
+  CHEAP @ 2fps:                      ECHO_total = 1711.0 (YOLO) + 367.0 (feat) =  2078.0 J  vs 1941  -> LOSE (-137.0 J, -7.1%)
+  CHEAP @ 1fps:                      ECHO_total = 1711.0 (YOLO) + 184.0 (feat) =  1895.0 J  vs 1941  -> WIN  ( +46.0 J, +2.4%)
+
+For reference — BASELINE_40 features (318 ms/frame = 2213 J @2fps): always LOSE (current negative result).

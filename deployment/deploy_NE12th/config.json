@@ -1,0 +1,22 @@
+{
+  "model_class": "MultiOutputLSTM",
+  "lstm_pt_format": "pure state_dict; load via MultiOutputLSTM(input_size=29, n_steps=5) then load_state_dict(torch.load('lstm.pt', weights_only=True))",
+  "input_size": 29,
+  "n_steps": 5,
+  "n_targets": 3,
+  "arch": {
+    "window": 30,
+    "horizon": 30,
+    "sub_window": 6,
+    "hidden_size": 128,
+    "n_layers": 2,
+    "dropout": 0.4
+  },
+  "targets": [
+    "miss_rate_nano",
+    "recovery_nano_to_small",
+    "recovery_small_to_medium"
+  ],
+  "provenance": "native-1fps CHEAP_SET LOO; held-out fold=116th_NE12th; seed=45; T=3000",
+  "best_epoch": 10
+}

@@ -1,0 +1,32 @@
+COCO SIZE-BUCKET DIAGNOSTIC
+  source : bellevue_size_filter_boxes.pkl
+  frames : 200
+  match  : IoU >= 0.5
+  buckets: S < 1024, M < 9216, L >= 9216  (area px^2)
+
+=== Reference-box distribution by COCO bucket ===
+  small (<32²)              1575  ( 48.8%)
+  medium (32²–96²)          1025  ( 31.7%)
+  large (≥96²)               630  ( 19.5%)
+  total                     3230
+
+=== Global (pooled across frames) ===
+  bucket                    n_ref   miss_n  miss_s  miss_m    rec_ns   rec_sm
+  small (<32²)               1575    0.726   0.558   0.490    +0.168   +0.068
+  medium (32²–96²)           1025    0.391   0.272   0.151    +0.119   +0.121
+  large (≥96²)                630    0.490   0.156   0.149    +0.335   +0.006
+
+=== Per-frame recovery_sm (matches LSTM target signal) ===
+  bucket                   frames    µ rec_sm   σ rec_sm      <0   >0.05
+  small (<32²)                200      +0.062      0.112    6.5%   42.0%
+  medium (32²–96²)            200      +0.157      0.236    3.0%   51.0%
+  large (≥96²)                175      -0.024      0.365   22.3%   21.1%
+
+=== Verdict ===
+  pooled recovery_sm  small : +0.068
+  pooled recovery_sm  medium: +0.121
+  pooled recovery_sm  large : +0.006
+
+  -> HYPOTHESIS WEAKLY SUPPORTED
+     Medium gap exists but small bucket also has signal.
+     Consider union of S+M, not medium-only.

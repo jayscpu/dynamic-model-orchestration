@@ -1,0 +1,119 @@
+
+############################################################################################
+#  CLIPPING ABLATION — COMPARISON  (clip_none  vs  clip_both)
+############################################################################################
+════════════════════════════════════════════════════════════════════════════════════════════
+  PREDICTOR METRICS  (3-seed validation, REPORT_SEEDS=45,46,47)
+════════════════════════════════════════════════════════════════════════════════════════════
+                                              clip_none                  clip_both
+  selected k                                         20                         45
+
+────────────────────────────────────────────────────────────────────────────────────────────
+  within R
+────────────────────────────────────────────────────────────────────────────────────────────
+  miss_rate_nano                       +0.9345 ± 0.0030           +0.9319 ± 0.0108  ← clip_none
+  recovery_ns                          +0.6132 ± 0.0272           +0.6654 ± 0.0107  ← clip_both
+  recovery_sm                          +0.5328 ± 0.0248           +0.5396 ± 0.0563  ← clip_both
+
+────────────────────────────────────────────────────────────────────────────────────────────
+  cross R
+────────────────────────────────────────────────────────────────────────────────────────────
+  miss_rate_nano                       +0.6856 ± 0.0176           +0.6586 ± 0.0367  ← clip_none
+  recovery_ns                          +0.3557 ± 0.1523           +0.5427 ± 0.0537  ← clip_both
+  recovery_sm                          +0.4513 ± 0.0236           +0.5408 ± 0.0075  ← clip_both
+
+────────────────────────────────────────────────────────────────────────────────────────────
+  within MSE
+────────────────────────────────────────────────────────────────────────────────────────────
+  miss_rate_nano                       +0.0141 ± 0.0006           +0.0131 ± 0.0030  ← clip_both
+  recovery_ns                          +0.0077 ± 0.0007           +0.0060 ± 0.0002  ← clip_both
+  recovery_sm                          +0.0046 ± 0.0001           +0.0039 ± 0.0004  ← clip_both
+
+────────────────────────────────────────────────────────────────────────────────────────────
+  cross MSE
+────────────────────────────────────────────────────────────────────────────────────────────
+  miss_rate_nano                       +0.0277 ± 0.0062           +0.0308 ± 0.0093  ← clip_none
+  recovery_ns                          +0.0067 ± 0.0004           +0.0053 ± 0.0004  ← clip_both
+  recovery_sm                          +0.0034 ± 0.0002           +0.0030 ± 0.0002  ← clip_both
+
+════════════════════════════════════════════════════════════════════════════════════════════
+  CONTROLLER TEST-SPLIT RESULTS — WITHIN
+  Per-intersection: tuned (mg_ns, mg_sm), test mean miss, energy (J), tier mix
+════════════════════════════════════════════════════════════════════════════════════════════
+  intersection                 variant     (mg_ns,mg_sm)  mean_miss      E(J)          n/s/m mix (%)
+────────────────────────────────────────────────────────────────────────────────────────────
+  Bellevue_116th_NE12th        clip_none   (0.000,0.020)     0.4854    1166.5         0.0/ 0.0/100.0
+  Bellevue_116th_NE12th        clip_both   (0.000,0.020)     0.4640    1166.5         0.0/ 0.0/100.0
+
+  Bellevue_150th_Eastgate      clip_none   (0.000,0.100)     0.5644    2356.1          0.0/53.9/46.1
+  Bellevue_150th_Eastgate      clip_both   (0.100,0.100)     0.5457    2598.7          0.0/38.1/61.9
+
+  Bellevue_150th_Newport       clip_none   (0.020,0.005)     0.3457    1219.3         34.6/12.8/52.6
+  Bellevue_150th_Newport       clip_both   (0.000,0.010)     0.2260    1592.2          0.0/14.8/85.2
+
+  Bellevue_Bellevue_NE8th      clip_none   (0.000,0.100)     0.5315    2047.3          0.0/67.8/32.2
+  Bellevue_Bellevue_NE8th      clip_both   (0.000,0.000)     0.4585    3041.2         0.0/ 0.0/100.0
+
+════════════════════════════════════════════════════════════════════════════════════════════
+  AGGREGATE — WITHIN (weighted by n_test)
+════════════════════════════════════════════════════════════════════════════════════════════
+  metric                                    clip_none                  clip_both
+────────────────────────────────────────────────────────────────────────────────────────────
+  intersections                                     4                          4
+  n_test (decisions)                             2443                       2443
+  min_gain mean miss                           0.5021                     0.4459
+  always_medium miss                           0.4466                     0.4306
+  min_gain energy (J)                          6789.3                     8398.5
+  always_med energy (J)                        9104.8                     9104.8
+  energy savings                               +25.4%                      +7.8%
+  tier mix nano                                  6.5%                       0.0%
+  tier mix small                                43.9%                      16.1%
+  tier mix medium                               49.6%                      83.9%
+
+════════════════════════════════════════════════════════════════════════════════════════════
+  CONTROLLER TEST-SPLIT RESULTS — CROSS
+  Per-intersection: tuned (mg_ns, mg_sm), test mean miss, energy (J), tier mix
+════════════════════════════════════════════════════════════════════════════════════════════
+  intersection                 variant     (mg_ns,mg_sm)  mean_miss      E(J)          n/s/m mix (%)
+────────────────────────────────────────────────────────────────────────────────────────────
+  Bellevue_150th_SE38th        clip_none   (0.100,0.100)     0.5810    3106.4         55.1/33.6/11.3
+  Bellevue_150th_SE38th        clip_both   (0.100,0.100)     0.4769    4895.0         11.8/35.8/52.4
+
+════════════════════════════════════════════════════════════════════════════════════════════
+  AGGREGATE — CROSS (weighted by n_test)
+════════════════════════════════════════════════════════════════════════════════════════════
+  metric                                    clip_none                  clip_both
+────────────────────────────────────────────────────────────────────────────────────────────
+  intersections                                     1                          1
+  n_test (decisions)                             1751                       1751
+  min_gain mean miss                           0.5810                     0.4769
+  always_medium miss                           0.4350                     0.4177
+  min_gain energy (J)                          3106.4                     4895.0
+  always_med energy (J)                        6525.8                     6525.8
+  energy savings                               +52.4%                     +25.0%
+  tier mix nano                                 55.1%                      11.8%
+  tier mix small                                33.6%                      35.8%
+  tier mix medium                               11.3%                      52.4%
+
+════════════════════════════════════════════════════════════════════════════════════════════
+  RECOMMENDATION
+════════════════════════════════════════════════════════════════════════════════════════════
+  Predictor head-to-head (12 metric × split × target combos):
+    clip_none wins:  3
+    clip_both wins:  9
+
+  Controller within: Δmean_miss(none-both) = +0.0562    Δenergy_savings(none-both) = +17.7 pp
+  Controller cross: Δmean_miss(none-both) = +0.1040    Δenergy_savings(none-both) = +27.4 pp
+
+  >>> Recommended clipping strategy: CLIP_NONE
+      predictor edge goes to clip_both, but controller behaviour (energy savings + miss rate) favours clip_none — the controller is the downstream eval, so it gets the tiebreaker
+
+  Interpretation:
+    - clip_none keeps the recovery sign — negative values flag
+      decisions where moving to a bigger model would HURT (the
+      smaller model already wins). The controller can learn to
+      stay at the cheaper tier on those frames.
+    - clip_both forces recovery ≥ 0 — the predictor never sees
+      'bigger model is worse' as a target, which can over-promote
+      to medium and inflate energy.
+════════════════════════════════════════════════════════════════════════════════════════════

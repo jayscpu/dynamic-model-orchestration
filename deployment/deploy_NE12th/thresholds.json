@@ -1,0 +1,23 @@
+{
+  "fold": "Bellevue_116th_NE12th",
+  "seed": 45,
+  "fps": 1,
+  "tuning": "min-gain controller, cross-split per-intersection 60/40, native-1fps",
+  "W_0.5": {
+    "mg_ns": 0.0,
+    "mg_sm": 0.02,
+    "sys_sav_pct": 24.4571197647204,
+    "yolo_sav_pct": 28.78729567811688,
+    "quality_delta_miss": 0.0052469781579544,
+    "echo_miss": 0.2111002965603667
+  },
+  "W_0.75": {
+    "mg_ns": 0.0,
+    "mg_sm": 0.05,
+    "sys_sav_pct": 25.63038111791641,
+    "yolo_sav_pct": 29.96055703131289,
+    "quality_delta_miss": 0.0057561891629313,
+    "echo_miss": 0.2116095075653435
+  },
+  "feat_energy_frac_pct_at_1fps": 4.330175913396482
+}

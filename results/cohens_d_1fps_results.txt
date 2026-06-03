@@ -1,0 +1,37 @@
+pooled rows: train(A)=151,350  within-eval(B)=119,414  (1fps-decimated)
+
+feature                            cohen_d  |d|>0.5
+edge_density_fine                  +1.7081  *
+fast_keypoints_full                +1.6798  *
+fast_keypoints_half                +1.6534  *
+keypoint_loss_ratio                +1.6134  *
+edge_density_coarse                +1.5084  *
+top_edge_density                   +1.4557  *
+small_edge_components              +1.3873  *
+saturation_mean                    -1.3016  *
+temporal_diff_std                  +1.2669  *
+spectral_centroid                  +1.1499  *
+foreground_edge_density            +1.1346  *
+band_energy_fine_over_coarse       +1.1137  *
+motion_pixel_ratio                 +1.0388  *
+spectral_rolloff_85                +1.0130  *
+foreground_blob_count              +0.9260  *
+feature_congestion                 +0.9255  *
+fg_perimeter_ratio                 +0.9198  *
+fg_spatial_entropy                 +0.8846  *
+temporal_diff_mean                 +0.8231  *
+blob_size_cv                       +0.6831  *
+blob_compactness_std               +0.5790  *
+temporal_diff_skewness             -0.5412  *
+mean_brightness                    -0.5350  *
+fg_quadrant_imbalance              +0.4457  
+saturation_std                     +0.3847  
+blob_nn_dist_std                   +0.3337  
+blob_compactness_mean              +0.3269  
+foreground_blob_pa_ratio           +0.3234  
+blob_small_fraction                +0.1900  
+
+==================================================
+features with |d| > 0.5 : 23 / 29
+  of those, positive (within>train) : 20
+  of those, negative (within<train) : 3

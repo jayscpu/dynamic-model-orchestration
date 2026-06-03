@@ -1,0 +1,33 @@
+Criterion                                 Best k     Score  k=40 rank  Gap to #1
+================================================================================
+A: original (w_ns+w_sm+c_nano)                40    1.9384          1    +0.0000
+B: old (w_ns+c_nano)                          40    1.3332          1    +0.0000
+C: cross_ns + cross_sm                        65    1.1595          3    +0.0024
+D: cross_ns + cross_sm + cross_nano           40    1.8294          1    +0.0000
+E: cross_ns + cross_sm + 0.5*c_nano           40    1.4932          1    +0.0000
+F: all 6 (w+c for all 3)                      40    4.0341          1    +0.0000
+G: w+c recovery only                          40    2.4230          1    +0.0000
+H: 0.5*w_rec + 1.0*c_all                      40    2.4624          1    +0.0000
+I: cross_nano only                            40    0.6724          1    +0.0000
+J: cross_ns only                              85    0.6067          3    +0.0156
+K: cross_sm only                              65    0.5856          2    +0.0197
+
+How often each k wins across all criteria:
+  k=40:   8/11  ########
+  k=65:   2/11  ##
+  k=85:   1/11  #
+
+Is k=40 in the top 3 for every criterion?
+  [Y]  A: original (w_ns+w_sm+c_nano)            top3: k=[40, 35, 50]
+  [Y]  B: old (w_ns+c_nano)                      top3: k=[40, 65, 35]
+  [Y]  C: cross_ns + cross_sm                    top3: k=[65, 85, 40]
+  [Y]  D: cross_ns + cross_sm + cross_nano       top3: k=[40, 65, 35]
+  [Y]  E: cross_ns + cross_sm + 0.5*c_nano       top3: k=[40, 65, 75]
+  [Y]  F: all 6 (w+c for all 3)                  top3: k=[40, 65, 35]
+  [Y]  G: w+c recovery only                      top3: k=[40, 65, 75]
+  [Y]  H: 0.5*w_rec + 1.0*c_all                  top3: k=[40, 65, 35]
+  [Y]  I: cross_nano only                        top3: k=[40, 25, 20]
+  [Y]  J: cross_ns only                          top3: k=[85, 75, 40]
+  [Y]  K: cross_sm only                          top3: k=[65, 40, 70]
+
+SUMMARY: k=40 wins 8/11 criteria, always in top 3: yes
